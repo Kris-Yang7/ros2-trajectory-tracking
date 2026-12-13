@@ -1,3 +1,38 @@
-OS版本：windows 11
-CPU型号：Intel i9-14900
-WSL现状：还未安装Ubuntu
+# 环境基线（Environment Baseline）
+
+最后更新：2026-12-13
+
+## 1. 宿主机
+
+| 项   | 值                             | 采集命令                                                             |
+| --- | ----------------------------- | ---------------------------------------------------------------- |
+| OS  | Windows 11 build 26100 (24H2) | `[System.Environment]::OSVersion.Version`                        |
+| CPU | Intel Core i9-14900HX         | `Get-CimInstance Win32_Processor`                                |
+| 内存  | 63.8 GB                       | `(Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory/1GB` |
+| 磁盘  | C: 140.2GB 可用 / D: 178.8GB 可用 | `Get-CimInstance Win32_LogicalDisk`                              |
+
+## 2. WSL
+
+| 项        | 值                             | 采集命令                             |
+| -------- | ----------------------------- | -------------------------------- |
+| WSL 版本   | 客户端 3.0.5，默认版本 2              | `wsl --version` / `wsl --status` |
+| 默认发行版    | Ubuntu-24.04                  | `wsl -l -v`                      |
+| 原有发行版    | docker-desktop（Stopped，不用于开发） | `wsl -l -v`                      |
+| UNIX 用户名 | dev                           | —                                |
+
+## 3. Ubuntu 内部
+
+| 项       | 值                  | 采集命令                       |
+| ------- | ------------------ | -------------------------- |
+| 发行版     | Ubuntu 24.04.5 LTS | `lsb_release -a`           |
+| 内核      | ?                  | `uname -r`                 |
+| gcc     | ?                  | `gcc --version \| head -1` |
+| cmake   | 3.28.3             | `cmake --version`          |
+| python3 | 3.12.3             | `python3 --version`        |
+| ROS2    | 未安装（计划 D3）         | —                          |
+
+## 4. 变更历史
+
+| 日期         | 变更                                                        | 验证方式                                                   |
+| ---------- | --------------------------------------------------------- | ------------------------------------------------------ |
+| 2026-12-13 | 安装 Ubuntu 24.04.5；装 build-essential / cmake / python3-pip | `lsb_release -a`、`cmake --version`、`python3 --version` |

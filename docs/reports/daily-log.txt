@@ -1,0 +1,36 @@
+【12.12】【当天任务】
+1. 我做了什么：在 D:\dsh workplace\project\ros2-trajectory-tracking 建仓库，
+   5 个目录 + README 骨架 + .gitignore + env-log.md，首次提交
+2. 命令：git init /git add ./git commit -m "chore: init repo skeleton and environment log"
+3. 输出：git log 显示 1 条 commit，hash 为d698fbed31a6d662b74b1bcbe9eed91642496508；ls 显示 6 项
+   （README.md  docs/ src/ config/ scripts/ data/）
+4. 卡点与疑惑：无，不明确.gitignore 里 build/ 为什么要加斜杠；scripts是做什么的；
+5. 明天的计划：让wsl里能够出现一个能跑的Ubuntu 24.04, 并用lsb_realease -a证明
+
+【12.13】【当天任务】
+1. 我做了什么：修正D1汇报并检查D1是否完成；
+2. 命令：
+cd "D:\dsh workplace\project\ros2-trajectory-tracking"
+git log --oneline
+Get-ChildItem -Force -Name
+
+wsl --update
+wsl --install -d Ubuntu-24.04
+
+wsl --set-default Ubuntu-24.04
+wsl -l -v
+
+Ubuntu 窗口:
+sudo apt update
+sudo apt install -y build-essential cmake git curl python3-pip
+lsb_release -a
+cmake --version
+python3 --version
+3. 输出：Get-ChildItem -Force -Name成功显示README.md  .gitignore docs/ src/ config/ scripts/ data/
+wsl --update成功将WSL更新到3.0.5
+wsl --install -d Ubuntu-24.04成功下载Ubuntu-24.04，并设置用户名为：dev 
+wsl --set-default Ubuntu-24.04
+wsl -l -v显示Ubuntu-24.04 前面有个 *，STATE 为 Running，VERSION 为 2；docker-desktopSTATE 为 Stopped ，VERSION 为 2
+Ubuntu 窗口:最终显示Ubuntu 24.04.5 LTS ；cmake version 3.28.3；Python 3.12.3
+4. 卡点与疑惑：无
+5. 明天的计划：让 WSL 里出现一个能用的 Ubuntu 24.04，并用 lsb_release -a 打出 Ubuntu 24.04 LTS 作为凭证（今天不是已经完成了吗）

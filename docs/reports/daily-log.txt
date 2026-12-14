@@ -33,4 +33,4 @@ wsl --set-default Ubuntu-24.04
 wsl -l -v显示Ubuntu-24.04 前面有个 *，STATE 为 Running，VERSION 为 2；docker-desktopSTATE 为 Stopped ，VERSION 为 2
 Ubuntu 窗口:最终显示Ubuntu 24.04.5 LTS ；cmake version 3.28.3；Python 3.12.3
 4. 卡点与疑惑：无
-5. 明天的计划：让 WSL 里出现一个能用的 Ubuntu 24.04，并用 lsb_release -a 打出 Ubuntu 24.04 LTS 作为凭证（今天不是已经完成了吗）
+5. 明天的计划：完成 ROS2 Jazzy 安装，用 talker/listener 双终端同步收到 Hello World: N 作为凭证；若下载 <500KB/s 则切清华镜像。

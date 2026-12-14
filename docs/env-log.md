@@ -22,14 +22,14 @@
 
 ## 3. Ubuntu 内部
 
-| 项       | 值                  | 采集命令                       |
-| ------- | ------------------ | -------------------------- |
-| 发行版     | Ubuntu 24.04.5 LTS | `lsb_release -a`           |
-| 内核      | ?                  | `uname -r`                 |
-| gcc     | ?                  | `gcc --version \| head -1` |
-| cmake   | 3.28.3             | `cmake --version`          |
-| python3 | 3.12.3             | `python3 --version`        |
-| ROS2    | 未安装（计划 D3）         | —                          |
+| 项       | 值                                       | 采集命令                       |
+| ------- | --------------------------------------- | -------------------------- |
+| 发行版     | Ubuntu 24.04.5 LTS                      | `lsb_release -a`           |
+| 内核      | 6.18.58.1-microsoft-standard-WSL2       | `uname -r`                 |
+| gcc     | (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0 | `gcc --version \| head -1` |
+| cmake   | 3.28.3                                  | `cmake --version`          |
+| python3 | 3.12.3                                  | `python3 --version`        |
+| ROS2    | 未安装（计划 D3）                              | —                          |
 
 ## 4. 变更历史
 

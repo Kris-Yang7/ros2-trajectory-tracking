@@ -40,7 +40,6 @@ Ubuntu 窗口:最终显示Ubuntu 24.04.5 LTS ；cmake version 3.28.3；Python 3.
 5. 明天的计划：完成 ROS2 Jazzy 安装，用 talker/listener 双终端同步收到 Hello World: N 作为凭证；若下载 <500KB/s 则切清华镜像。
 
 
-
 【12.14】
 我做了什么：安装了ROS2 Jazzy并通过双终端talker/listener验证通信
 关键命令：
@@ -62,3 +61,31 @@ git commit -m "chore: install ROS2 Jazzy and verify pub/sub"
 D4计划：自己写一个 Python 发布者节点，发正弦波，用 `ros2 topic echo` 能看到，并且代码是你自己敲的。
 
 
+【12.14_2】
+1.我做了什么：创建sine_node节点，以10hz发布0.5hz正弦波到/sine 话题，并在另一个终端中用ros2 topic echo/sine看到数据
+2.关键命令：
+建包：
+cd "/mnt/d/dsh workplace/project/ros2-trajectory-tracking/src"
+source /opt/ros/jazzy/setup.bash
+ros2 pkg create --build-type ament_python --license Apache-2.0 sine_publisher
+
+注册入口
+entry_points={
+    'console_scripts': [
+        'sine_node = sine_publisher.sine_node:main',
+    ],
+},
+
+ROS2 发布消息的三行固定套路
+msg = Float64()
+msg.data = value
+self.pub.publish(msg)
+
+3.输出
+![](../images/D4_1.png)
+![](../images/D4_2.png)
+
+4.疑惑：
+biuld(编译中间产物（CMake/中间文件）) install(最终可 source 的东西) log(每次构建的详细日志) 文件夹是什么时候建立的——colcon build
+5.D5计划：
+写订阅者节点

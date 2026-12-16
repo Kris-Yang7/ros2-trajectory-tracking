@@ -62,8 +62,8 @@ D4计划：自己写一个 Python 发布者节点，发正弦波，用 `ros2 to
 
 
 【12.14_2】
-1.我做了什么：创建sine_node节点，以10hz发布0.5hz正弦波到/sine 话题，并在另一个终端中用ros2 topic echo/sine看到数据
-2.关键命令：
+1. 我做了什么：创建sine_node节点，以10hz发布0.5hz正弦波到/sine 话题，并在另一个终端中用ros2 topic echo/sine看到数据
+2. 关键命令： 
 建包：
 cd "/mnt/d/dsh workplace/project/ros2-trajectory-tracking/src"
 source /opt/ros/jazzy/setup.bash
@@ -81,11 +81,11 @@ msg = Float64()
 msg.data = value
 self.pub.publish(msg)
 
-3.输出
+3. 输出
 ![](../images/D4_1.png)
 ![](../images/D4_2.png)
 
-4.疑惑：
+4. 疑惑：
 biuld(编译中间产物（CMake/中间文件）) install(最终可 source 的东西) log(每次构建的详细日志) 文件夹是什么时候建立的——colcon build
-5.D5计划：
+5. D5计划：
 写订阅者节点

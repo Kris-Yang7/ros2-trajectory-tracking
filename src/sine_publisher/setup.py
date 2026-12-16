@@ -25,6 +25,7 @@ setup(
     entry_points={
         'console_scripts': [
             'sine_node = sine_publisher.sine_node:main',
+            'sine_subscriber = sine_publisher.sine_subscriber:main'
         ],
     },
 )

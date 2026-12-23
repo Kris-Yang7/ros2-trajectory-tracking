@@ -25,7 +25,8 @@ setup(
     entry_points={
         'console_scripts': [
             'circle_driver = tracking_sim.circle_driver:main',
-            'odom_recorder = tracking_sim.odom_recorder:main'
+            'odom_recorder = tracking_sim.odom_recorder:main',
+            'tracking_error = tracking_sim.tracking_error_node:main'
         ],
     },
 )
